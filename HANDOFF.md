@@ -7,8 +7,10 @@ number, and states plainly what could not be recovered.
 
 **What survived the reset:** `u5734960_Full_Diss_Draft.docx` (your written
 dissertation — the single most valuable artefact) plus this rebuilt pipeline.
-**What did not:** all data artefacts and the scripts you wrote independently
-(see `MISSING.md`).
+**What did not:** all data artefacts, the git history, and the scripts written
+independently of the recovered pipeline. The data must be regenerated
+(`MISSING.md` prices each item); the lost scripts have since been rewritten from
+the draft as scripts 19–27.
 
 ---
 
@@ -76,6 +78,23 @@ verify reproduction.
 | `16_backtest_reversal.py` | gross long-short | 5.7.1 |
 | `17_black_litterman.py` | Table 5.5 | 5.7.2, App. H |
 | `18_show_all_results.py` | everything, one screen | writing companion |
+| `19_descriptives.py` | Table 5.0 | 5.1 |
+| `20_robustness_table.py` | Table 5.2, Figure 5.1 | 5.2 |
+| `21_event_study.py` | Table 5.4, Figure 5.2 | 5.5, App. E |
+| `22_finbert_chunked.py` | chunked comparison view, truncation shares | 3.3, App. G |
+| `23_matched_prompt_pilot.py` | tone rescore + rationale proxy | 3.3, App. I |
+| `24_reliability.py` | reliability and the adjusted band | 5.4 |
+| `25_contamination_split.py` | cutoff and snapshot splits | 5.3 |
+| `26_filter_audit.py` | precision/recall audit | 4.2, App. B |
+| `27_bl_sensitivity.py` | Table 5.6, portfolio inference | 5.7.2, App. H |
+| `28_score_machine_tone.py` | full-corpus tone view (**~$29**) | App. I extension |
+| `29_tone_view_analysis.py` | Appendix I at full corpus scale | App. I extension |
+
+Scripts 19–27 were rewritten after the reset from the methods descriptions in
+the draft; 01–18 are the original working pipeline. Ordering: 22 must run before
+the chunked row of 20 and before 24. `run_all.ps1` sequences everything and logs
+each run to `outputs/logs/`. `REPRODUCTION.md` maps every table and figure to
+its script for an examiner.
 
 ---
 
@@ -160,12 +179,22 @@ turnover converts that into significant net underperformance.
    is ±75. Chasing 0.05 across specification tweaks is p-hacking.
 7. **Don't call βA a clean reversal.** The raw sort is flat; the effect is
    specifically *within-firm* and only visible under firm fixed effects.
+8. **Don't let a new prompt overwrite `machine_scores.jsonl`.** M is defined by
+   `machine_v1` — GPT-4o's one-month return implication. A tone prompt measures
+   something else, and swapping it in place would silently redefine D and make
+   every number in Chapter 5 refer to a study that was never run. Score new
+   prompts to a NEW file (as `28_score_machine_tone.py` does) and compare.
 
 ---
 
 ## 6. What remains to be done
 
-**Analysis:** nothing essential. Everything in the draft is complete.
+**Analysis:** nothing new. Every analysis in the draft now has code behind it
+again (scripts 19–27 close the gap the reset opened), but none of it has been
+RE-RUN, because the data has to be regenerated first. Until then the numbers in
+the draft stand on the original runs and on `REPRODUCTION.md`, not on a fresh
+reproduction. The one analysis needing your own judgement rather than compute is
+the blind filter audit in `26_filter_audit.py`.
 
 **Writing (yours):** the draft already contains a written Abstract,
 Introduction, Literature Review, Methodology, Data, Results and Discussion

@@ -3,9 +3,20 @@ STEP 12: Core panel regression. Reports BOTH beta_D and beta_A with CIs.
 
 Expected (raw):        beta_D = +11.4 bps p=0.742 CI[-56.5,+79.4]
                        beta_A = -30.1 bps p=0.066
-Expected (winsorised): beta_D = +12.0 bps p=0.689 CI[-44.9,+68.9]
-                       beta_A = -31.5 bps p=0.026
+Expected (winsorised): beta_D = +12.0 bps p=0.689 CI[see note]
+                       beta_A = -31.5 bps p=0.026 CI[-59.2,-3.8]
 Book-to-market strongly significant (internal validity check).
+
+UNRESOLVED - the winsorised beta_D confidence interval appears THREE ways and
+they cannot all be right:
+    [-44.9, +68.9]   this docstring and HANDOFF.md, from the original run log
+    [-46.5, +70.4]   the dissertation, Table 5.1 and Section 6.1
+    [-46.6, +70.5]   the dissertation, Table 5.2 row 2
+The last two differ only by rounding and are trivially reconcilable. The first
+differs by about 1.6 bps, which is more than rounding. Whichever this script
+prints on a real run is the answer; propagate it to all three places and delete
+the other two. Do NOT assume the draft is right because it is the draft - it may
+have been written from an earlier run.
 Runtime: seconds.
 """
 from pathlib import Path

@@ -32,3 +32,21 @@ SETUP (Windows PowerShell) - from a clean machine
 9. For long runs, stop the laptop sleeping:
    powercfg /change standby-timeout-ac 0
    powercfg /change monitor-timeout-ac 0
+
+10. Running the analysis after setup:
+
+   .\run_all.ps1 -Stage analysis     # everything after data collection
+   .\run_all.ps1 -Stage all          # from nothing (prompts before spending $)
+
+   Tables land in outputs\tables, figures in outputs\figures, and a log of
+   every script in outputs\logs. REPRODUCTION.md maps each table and figure
+   in the dissertation to the script that produces it.
+
+11. Verify the environment before a long run:
+
+   python -c "import pandas, numpy, linearmodels, statsmodels, scipy, sklearn, matplotlib; print('analysis stack ok')"
+   python -c "import torch, transformers; print('model stack ok')"
+   python -c "import wrds, openai; print('data/API stack ok')"
+
+   NOTE on transformers 5.x: the tokeniser API changed between 4.x and 5.x.
+   Script 22 handles both. If you pin an older transformers, nothing breaks.

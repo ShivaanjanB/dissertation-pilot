@@ -2,7 +2,19 @@
 .venv*/
 __pycache__/
 *.pyc
+
+# Regenerable data artefacts - large, and in the licensed cases not
+# redistributable. See MISSING.md.
 data_raw/
 data_intermediate/*.parquet
 data_intermediate/*.csv
 data_intermediate/*.jsonl
+
+# ... except the hand-verified identifier spine, which is NOT regenerable.
+!data_intermediate/identifier_spine.csv
+
+# Reproduction logs are noise; the tables and figures are the record.
+outputs/logs/*.log
+
+# The audit key would break the blind coding if it were read early.
+docs/audit/_filter_audit_key.csv

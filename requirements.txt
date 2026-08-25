@@ -12,3 +12,5 @@ wrds>=3.2
 openai>=1.30
 transformers>=4.40
 torch>=2.2
+matplotlib>=3.8
+tabulate>=0.9

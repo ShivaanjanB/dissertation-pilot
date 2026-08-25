@@ -16,6 +16,12 @@ from linearmodels.panel import PanelOLS
 from scipy import stats
 
 rng = np.random.default_rng(7)
+
+# B11: the draft reports power from 150 replications, giving a Monte Carlo error of
+# about 3 percentage points around each estimate. The power curve carries a lot of
+# the argument (it is where the ~75 bp MDE comes from), and replications are cheap,
+# so this now runs 1,000. Set back to 150 to reproduce the draft exactly.
+N_POWER_REPS = 1000
 OUT = Path.cwd() / "data_intermediate"
 d = pd.read_parquet(OUT / "analysis_panel_universe.parquet")
 cols = ["D","A","ret_exc_lead1m","me_z","be_me_z","ret_12_1_z","rvol_252d_z"]
@@ -45,7 +51,7 @@ fitted_null = r.fitted_values.values.flatten() - r.params["D"]*D_vals
 print("\n=== POWER (raw) ===")
 for eff in [10,25,40,50,75,100]:
     rej = 0
-    for _ in range(150):
+    for _ in range(N_POWER_REPS):
         y = fitted_null + (eff/10000.0)*D_vals + rng.normal(0, resid_sd, len(D_vals))
         s = dd.copy(); s["ret_exc_lead1m"] = y
         try:
@@ -53,6 +59,7 @@ for eff in [10,25,40,50,75,100]:
                         time_effects=True, drop_absorbed=True).fit(
                         cov_type="clustered", cluster_time=True).pvalues["D"] < 0.05: rej += 1
         except Exception: pass
-    pw = rej/150
-    print(f"  true beta_D={eff:3d} bps: power={pw:.2f}  {'#'*int(pw*40)}")
+    pw = rej / N_POWER_REPS
+    mc = (pw * (1 - pw) / N_POWER_REPS) ** 0.5
+    print(f"  true beta_D={eff:3d} bps: power={pw:.2f} (MC se {mc:.3f})  {chr(35)*int(pw*40)}")
 print("\nDONE")
