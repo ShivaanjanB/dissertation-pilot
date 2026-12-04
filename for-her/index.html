@@ -70,6 +70,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pol.lift{transform:scale(1.12) rotate(0deg);z-index:6;box-shadow:0 24px 44px rgba(74,22,38,.32)}
 .tip{text-align:center;font-family:"Caveat",cursive;font-size:21px;color:var(--soft);margin-top:26px}
 
+/* comic */
+.comic h2,.comic .sub{text-align:center}
+.pages{display:grid;gap:clamp(40px,5vw,64px);max-width:880px;margin:0 auto}
+.page{position:relative;background:#fff;padding:12px;box-shadow:0 2px 4px rgba(74,22,38,.1),0 18px 40px rgba(74,22,38,.16);transform:rotate(var(--r));margin:0}
+.page img{width:100%}
+.bandana{--t:var(--wine)}
+.bandana::before{background:radial-gradient(#fde7ea 1.4px,transparent 1.8px) 0 0/9px 9px,var(--wine);opacity:.9}
+.pg{font-family:"Caveat",cursive;font-size:22px;color:var(--soft);text-align:center;margin:0 0 10px}
+.strip{display:none}
+.strip img{margin:0 auto 14px;width:100%;box-shadow:0 6px 16px rgba(74,22,38,.14);background:#fff}
+.strip .pg{margin:26px 0 12px}
+.wide{overflow-x:auto;margin:0 0 4px;box-shadow:0 6px 16px rgba(74,22,38,.14);scrollbar-width:thin}
+.wide img{width:180%;max-width:none;margin:0;box-shadow:none}
+.swipe{font-family:"Caveat",cursive;font-size:18px;color:var(--soft);text-align:right;margin:0 0 14px}
+.end{font-family:"Caveat",cursive;font-size:clamp(26px,3vw,32px);text-align:center;margin:clamp(30px,4vw,48px) auto 0;max-width:520px;line-height:1.2}
+
 /* letter */
 .letter{position:relative;overflow:hidden}
 .sheet{position:relative;z-index:1;max-width:720px;margin:0 auto;background:var(--sheet);padding:clamp(28px,5vw,64px) clamp(22px,5vw,64px);box-shadow:0 2px 4px rgba(74,22,38,.1),0 20px 50px rgba(74,22,38,.14);background-image:repeating-linear-gradient(transparent 0 37px,rgba(143,184,217,.35) 37px 38px);background-position:0 10px;transform:rotate(-.6deg)}
@@ -137,6 +153,7 @@ footer{background:var(--wine);color:#d9a9b3;text-align:center;padding:0 16px 34p
 #music{position:fixed;right:16px;bottom:16px;z-index:30;width:50px;height:50px;border-radius:50%;border:0;background:var(--wine);color:#fde7ea;box-shadow:0 6px 16px rgba(74,22,38,.3);display:none;place-items:center}
 #music svg{width:20px;fill:currentColor}
 
+@media(max-width:700px){.pages{display:none}.strip{display:block}}
 @media(max-width:820px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:last-child{grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center;width:100%}}
 @media(max-width:600px){.ch,.mix{grid-template-columns:minmax(0,1fr)}.ch:nth-child(even) .ph{order:0}.cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child{max-width:none}.card{height:150px}.pad{grid-template-columns:repeat(3,66px)}.pad button{height:66px}.sheet{transform:none;padding-inline:16px}.st{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.st span{clip-path:none}.feathers,.finale .hearts{display:none}}
@@ -170,6 +187,16 @@ footer{background:var(--wine);color:#d9a9b3;text-align:center;padding:0 16px 34p
       <p class="tip" id="tip">Drag the photos around.</p>
     </div>
   </header>
+
+  <section class="band comic" id="comic">
+    <div class="wrap">
+      <h2 class="script">The girl who stole my bandana</h2>
+      <p class="sub">How we met, drawn by me.</p>
+      <div class="pages" id="pages"></div>
+      <div class="strip" id="strip"></div>
+      <p class="end">I never did get that bandana back. I got you instead, and that's a much better deal.</p>
+    </div>
+  </section>
 
   <section class="band letter" id="letter">
     <div class="feathers" id="feathers" aria-hidden="true"></div>
@@ -255,6 +282,7 @@ const CONFIG = {
     ["And when this lifetime has come to its end,","Should the heavens return me to earth once again,","Though time may erase every memory of you,","My heart will remember what freedom once knew."],
     ["For even if fate were to keep us apart,","I'd rewrite its verses with ink from my heart.","And beneath unfamiliar, unrecognised skies,","I'd know I was home when I looked in your eyes."]
   ],
+  comic: [[["p1-01.jpg",1198,349],["p1-02.jpg",623,379],["p1-03.jpg",566,379],["p1-04.jpg",644,319],["p1-05.jpg",546,319],["p1-06.jpg",1198,345]],[["p2-01.jpg",1112,309],["p2-02.jpg",515,321],["p2-03.jpg",585,321],["p2-04.jpg",541,308],["p2-05.jpg",559,308],["p2-06.jpg",468,354],["p2-07.jpg",634,354]],[["p3-01.jpg",394,331],["p3-02.jpg",327,331],["p3-03.jpg",374,331],["p3-04.jpg",360,352],["p3-05.jpg",745,352],["p3-06.jpg",431,247],["p3-07.jpg",475,247],["p3-08.jpg",191,247],["p3-09.jpg",1112,365]],[["p4-01.jpg",431,364],["p4-02.jpg",292,364],["p4-03.jpg",369,364],["p4-04.jpg",464,305],["p4-05.jpg",291,305],["p4-06.jpg",348,305],["p4-07.jpg",436,307],["p4-08.jpg",268,307],["p4-09.jpg",388,307],["p4-10.jpg",1108,318]],[["p5-01.jpg",612,337],["p5-02.jpg",486,337],["p5-03.jpg",503,303],["p5-04.jpg",594,303],["p5-05.jpg",327,304],["p5-06.jpg",366,304],["p5-07.jpg",395,304],["p5-08.jpg",1106,245]]],   // panels per page, in reading order: [file, width, height]
   chapters: [
     ["photos/p01.jpg","The surprise","Candles, rose petals, far too many black balloons, and that smile. Worth every second of setting it up."],
     ["photos/p03.jpg","Under the blue lights","The whole street was lit up and I still only looked at you."],
@@ -300,6 +328,14 @@ $("#lastLines").textContent = last[2] + " " + last[3];
 $("#wall").innerHTML = CONFIG.wall.map(([src, cap, pos], i) =>
   `<figure class="pol" style="--r:${(rnd()*12-6).toFixed(1)}deg;--t:${tapes[i%4]};--tr:${(rnd()*10-5).toFixed(1)}deg;margin:0">
      <img src="${esc(src)}" alt="${esc(cap)}" style="object-position:${esc(pos || "50% 40%")}" loading="${i<4?"eager":"lazy"}"><figcaption>${esc(cap)}</figcaption></figure>`).join("");
+
+const pw = ["one","two","three","four","five","six","seven","eight"];
+$("#pages").innerHTML = CONFIG.comic.map((pg, i) =>
+  `<div><p class="pg">Page ${pw[i] || i+1}</p><figure class="page tape bandana" style="--r:${(i%2 ? .5 : -.5)}deg;--tr:${(rnd()*8-4).toFixed(1)}deg"><img src="comic/page${i+1}.jpg" alt="Comic page ${i+1}: how we met" loading="lazy"></figure></div>`).join("");
+$("#strip").innerHTML = CONFIG.comic.map((pg, i) =>
+  `<p class="pg">Page ${pw[i] || i+1}</p>` + pg.map(([f, w, h]) => w / h > 2.4
+    ? `<div class="wide"><img src="comic/${esc(f)}" alt="" loading="lazy"></div><p class="swipe">swipe to read →</p>`
+    : `<img src="comic/${esc(f)}" alt="" loading="lazy" style="max-width:${Math.round(w)}px">`).join("")).join("");
 
 $("#poem").innerHTML = CONFIG.poem.map(st =>
   `<p class="st">${st.map((l, i) => `<span style="transition-delay:${i*.45}s">${esc(l)}</span>`).join("")}</p>`).join("");
