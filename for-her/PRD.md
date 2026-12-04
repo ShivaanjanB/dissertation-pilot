@@ -27,7 +27,7 @@ Out of scope for v1: custom domain, accounts, analytics.
 | # | Section | What happens | Content source |
 |---|---------|--------------|----------------|
 | 1 | **Lock** | A sealed envelope with a wax heart and a 6-digit keypad. A wrong code shakes the dots; the right code cracks the seal. | `CONFIG.passcode`, `CONFIG.hint` |
-| 2 | **Bloom** | Pink gerberas, white daisies and yellow chrysanthemums (the flowers in her bouquets) bloom outwards from the centre, then part to reveal the page. | generated |
+| 2 | **Bloom** | Pink and white roses, her favourite, bloom outwards from the centre, then part to reveal the page. | generated |
 | 3 | **Polaroid wall** | Taped polaroids with handwritten captions. On a laptop she can drag them; on a phone she taps one to lift it. | 8 photos |
 | 3b | **The girl who stole my bandana** | His 5-page comic of how they met. A laptop shows full taped pages; a phone shows it panel by panel like a webtoon, with wide panels swiping sideways. | `comic/` (images git-ignored) |
 | 4 | **The letter** | His poem on aged paper, each stanza writing itself in as she scrolls, with Icarus feathers drifting past. | his poem (verbatim) |

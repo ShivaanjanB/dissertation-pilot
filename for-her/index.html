@@ -146,6 +146,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kiss{border:0;background:#fde7ea;color:var(--wine);padding:16px 30px;border-radius:999px;font-family:"Caveat",cursive;font-size:28px;box-shadow:0 6px 0 #c9a3ab;transition:transform .1s}
 .kiss:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a3ab}
 .kmsg{min-height:34px;margin-top:20px;font-family:"Caveat",cursive;font-size:25px}
+.days{margin:22px auto 0;max-width:460px;font-size:15px;color:#e8b9c3}
 #lips{position:fixed;inset:0;pointer-events:none;z-index:40}
 #lips svg{position:absolute;width:86px;animation:stamp .4s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes stamp{from{transform:scale(2.4) rotate(var(--rot));opacity:0}to{transform:scale(1) rotate(var(--rot));opacity:.92}}
@@ -221,7 +222,7 @@ footer{background:var(--wine);color:#d9a9b3;text-align:center;padding:0 16px 34p
 
   <section class="band songs">
     <h2 class="script">Our mixtape</h2>
-    <p class="sub">The soundtrack of us. Tap a song to play it.</p>
+    <p class="sub">Mohit Chauhan for the heart, The Weeknd for the late nights. Tap a song to play it.</p>
     <div class="mix">
       <svg class="cass" viewBox="0 0 400 260" role="img" aria-label="A cassette tape labelled with your name">
         <rect x="6" y="6" width="388" height="248" rx="18" fill="#4f1022"/>
@@ -249,19 +250,23 @@ footer{background:var(--wine);color:#d9a9b3;text-align:center;padding:0 16px 34p
       <p class="q" id="lastLines"></p>
       <button class="kiss" id="kiss">Send a kiss back</button>
       <div class="kmsg" id="kmsg" aria-live="polite"></div>
+      <p class="days" id="days"></p>
     </div>
   </section>
-  <footer>Made by hand, for you and only you.</footer>
+  <footer id="foot">Made by hand, for you and only you.</footer>
 </main>
 
 <script>
 {
 /* ======================= EDIT EVERYTHING HERE ======================= */
 const CONFIG = {
-  her: "my love",                 // her name or nickname, used in the title
-  passcode: "143143",             // 6 digits. Set "" to skip the lock
-  hint: "Three little words, counted in letters. Twice.",
-  sign: "Yours, always",
+  her: "Tashu",
+  nick: "chonky baby",            // used in the big title
+  wifey: "wifey",
+  since: [2026, 11, 2],           // the day it all began: year, month, day
+  passcode: "21126",              // any length. Set "" to skip the lock
+  hint: "The day we became us. Day, month, year.",
+  sign: "Forever your biggest fan and supporter",
   music: "",                      // e.g. "song.mp3" (put the file next to index.html)
   wall: [
     ["photos/p12.jpg","Christmas market glow"],
@@ -293,20 +298,21 @@ const CONFIG = {
   ],
   reasons: [
     "The way your whole face scrunches up when you laugh.",
+    "You stole my bandana, then my whole heart.",
     "You'll pull the silliest faces with me, no hesitation.",
+    "You vlog pani puri like it's breaking news.",
     "Your smile makes Christmas lights look dim.",
-    "You hold on tight when I carry you.",
-    "You turn a lift ride into a date.",
     "With you I can put the armour down.",
     "You whisper your dreams to me, and I get to watch them come true.",
-    "Your kisses leave marks. I never want them to fade.",
     "You feel like home."
   ],
   songs: [
-    ["Iris","The Goo Goo Dolls",""],
-    ["Until I Found You","Stephen Sanchez",""],
-    ["Yellow","Coldplay",""],
-    ["Home","Edward Sharpe & The Magnetic Zeros",""]
+    ["Tum Se Hi","Mohit Chauhan",""],
+    ["Die For You","The Weeknd",""],
+    ["Pee Loon","Mohit Chauhan",""],
+    ["I Feel It Coming","The Weeknd, Daft Punk",""],
+    ["Phir Se Ud Chala","Mohit Chauhan",""],
+    ["Blinding Lights","The Weeknd",""]
   ]
 };
 /* ==================================================================== */
@@ -319,7 +325,17 @@ const HEART = '<svg viewBox="0 0 24 22"><path d="M12 21.6 10.3 20C4.2 14.5 0 10.
 const tapes = ["var(--sage)","var(--mus)","var(--sky)","#e9a7b4"];
 
 /* ---------- content ---------- */
-$("#heroTitle").textContent = "I love you so much, " + CONFIG.her;
+$("#heroTitle").textContent = "I love you so much, " + CONFIG.nick;
+$("#toName").textContent = "For " + CONFIG.her;
+$("#dear").textContent = "My Dearest " + CONFIG.her + ",";
+$("#cassLabel").textContent = CONFIG.her + "'s mixtape";
+$("#foot").textContent = "Made by hand, for " + CONFIG.her + " and only " + CONFIG.her + ".";
+{
+  const [y, m, d] = CONFIG.since, t = new Date();
+  const days = Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(y, m - 1, d)) / 864e5);
+  const when = new Date(y, m - 1, d).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+  $("#days").textContent = days > 0 ? `${days} ${days === 1 ? "day" : "days"} of us since ${when}, and I'd choose you on every single one.` : `Us, since ${when}.`;
+}
 $("#sign").textContent = CONFIG.sign;
 $("#hint").textContent = CONFIG.hint;
 const last = CONFIG.poem[CONFIG.poem.length - 1];
@@ -347,8 +363,8 @@ $("#chapters").innerHTML = CONFIG.chapters.map(([src, t, p, pos], i) => {
     <div class="note" style="--r2:${(rnd()*3-1.5).toFixed(1)}deg"><b>Chapter ${words[i] || i+1}</b><h3>${esc(t)}</h3><p>${esc(p)}</p></div></div>`;
 }).join("");
 
-$("#cards").innerHTML = CONFIG.reasons.map(r =>
-  `<button class="card" aria-label="Reveal a reason"><div class="in"><div class="fr"><div>${HEART}<span>Tap me</span></div></div><div class="bk">${esc(r)}</div></div></button>`).join("");
+$("#cards").innerHTML = CONFIG.reasons.map((r, i) =>
+  `<button class="card" aria-label="Reveal a reason"><div class="in"><div class="fr"><div>${HEART}<span>${esc(["Tap me, " + CONFIG.her, "Tap me, " + CONFIG.wifey, "Tap me, " + CONFIG.nick][i % 3])}</span></div></div><div class="bk">${esc(r)}</div></div></button>`).join("");
 $("#cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) c.classList.toggle("f"); });
 
 $("#tracks").innerHTML = CONFIG.songs.map(([t, a, url]) => {
@@ -401,13 +417,19 @@ function petals(n, len, w, col, cx, cy) {
   for (let i = 0; i < n; i++) s += `<ellipse cx="${cx}" cy="${cy - len/2}" rx="${w}" ry="${len/2}" fill="${col}" transform="rotate(${i*360/n} ${cx} ${cy})"/>`;
   return s;
 }
+function rose(c1, c2, c3, edge, leaf) {
+  let g = "";
+  if (leaf) for (const a of [30, 150, 270]) g += `<ellipse cx="0" cy="-36" rx="9" ry="19" fill="#8fa77e" transform="rotate(${a + rnd()*40})"/>`;
+  for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="-15" rx="18" ry="16" fill="${c1}" stroke="${edge}" stroke-opacity=".45" transform="rotate(${i*72})"/>`;
+  for (let i = 0; i < 5; i++) g += `<ellipse cx="0" cy="-9" rx="13" ry="11" fill="${c2}" stroke="${edge}" stroke-opacity=".45" transform="rotate(${i*72 + 36})"/>`;
+  return g + `<circle r="10" fill="${c3}"/><path d="M0 0a3 3 0 1 1 4-3a6 6 0 1 1-9 5a9 9 0 0 1 4-11" fill="none" stroke="${edge}" stroke-width="1.6" stroke-linecap="round"/>`;
+}
 const FLOWERS = [
-  () => petals(22, 46, 6, "#f29bb4", 0, 0) + petals(22, 30, 5, "#f7b9cb", 0, 0) + '<circle r="10" fill="#7a4a1d"/><circle r="5" fill="#e8c46a"/>',
-  () => petals(16, 44, 8, "#fffaf4", 0, 0) + '<circle r="11" fill="#e8b93c"/>',
-  () => petals(26, 40, 5, "#f0b23d", 0, 0) + petals(20, 26, 5, "#f6cd6b", 0, 0) + '<circle r="7" fill="#c47c16"/>',
-  () => petals(12, 46, 11, "#c62a47", 0, 0) + petals(10, 28, 9, "#e04a64", 0, 0) + '<circle r="8" fill="#5b1427"/>',
-  () => petals(18, 44, 7, "#e9a7b4", 0, 0) + '<circle r="10" fill="#fdf5ef"/><circle r="5" fill="#e8c46a"/>',
-  () => petals(14, 40, 9, "#b6cfe6", 0, 0) + '<circle r="9" fill="#fff"/>'
+  () => rose("#f29bb4", "#f6b6c8", "#e2809d", "#b85273", rnd() < .6),
+  () => rose("#e46f93", "#ee90ac", "#d35d82", "#9c3a5a", rnd() < .6),
+  () => rose("#fffaf6", "#f8ece6", "#efdcd5", "#c9aaa0", rnd() < .6),
+  () => rose("#fffdfb", "#fbf1ec", "#f3e2dc", "#c9aaa0", rnd() < .6),
+  () => rose("#f9d3dc", "#fce2e8", "#f2bccb", "#cf8ea2", rnd() < .6)
 ];
 function bloom(done) {
   const b = $("#bloom"), W = innerWidth, H = innerHeight, cx = W/2, cy = H/2;
@@ -464,7 +486,7 @@ if (!code) { $("#lock").remove(); document.body.classList.remove("locked"); }
 
 /* ---------- kiss back ---------- */
 const LIPS = `<svg viewBox="0 0 100 62"><path d="M4 30C18 12 34 4 50 18 66 4 82 12 96 30 80 33 64 36 50 33 36 36 20 33 4 30z" fill="#c62a47"/><path d="M4 30C20 34 36 37 50 34 64 37 80 34 96 30 82 52 64 60 50 60S18 52 4 30z" fill="#b01f3b"/><path d="M14 31q36 6 72 0" stroke="#7a1529" stroke-width="1.5" fill="none"/></svg>`;
-const kissNotes = ["Kiss received. I owe you a real one.", "Another one? You're spoiling me.", "Okay, now I'm blushing.", "Screenshot this and send it to me."];
+const kissNotes = ["Kiss received, " + CONFIG.wifey + ". I owe you a real one.", "Another one? You're spoiling me.", "Okay, now I'm blushing.", "Screenshot this and send it to me."];
 let kisses = 0;
 $("#kiss").addEventListener("click", () => {
   const L = $("#lips"), n = 9;
